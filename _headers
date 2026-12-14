@@ -1,5 +1,5 @@
 # 为所有静态资源设置缓存策略
-# 一年31536000，一周604800，一天86400
+# 一年31536000，一个月2592000，一周604800，一天86400
 
 /search.xml
   Content-Type: application/xml
@@ -11,8 +11,8 @@
 /update.json
   Cache-Control: no-cache
 
-# /
-#  Cache-Control: public, max-age=600, s-maxage=3600
+/
+  Cache-Control: public, max-age=600, s-maxage=3600
 
 /posts/*
   Cache-Control: public, max-age=600, s-maxage=3600
@@ -25,16 +25,6 @@
 /*.js
   Content-Type: application/javascript
   Cache-Control: public, max-age=604800, s-maxage=31536000
-
-
-/*.mp4
-  Content-Type: video/mp4
-  Cache-Control: public, max-age=604800, s-maxage=31536000
-
-/*.mpeg
-  Content-Type: audio/mpeg
-  Cache-Control: public, max-age=604800, s-maxage=31536000
-
 
 /json/*
   Content-Type: application/json
