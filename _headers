@@ -26,6 +26,16 @@
   Content-Type: application/javascript
   Cache-Control: public, max-age=604800, s-maxage=31536000
 
+
+/*.mp4
+  Content-Type: video/mp4
+  Cache-Control: public, max-age=604800, s-maxage=31536000
+
+/*.mpeg
+  Content-Type: audio/mpeg
+  Cache-Control: public, max-age=604800, s-maxage=31536000
+
+
 /json/*
   Content-Type: application/json
   Cache-Control: public, max-age=604800, s-maxage=31536000
