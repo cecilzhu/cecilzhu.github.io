@@ -9,19 +9,28 @@
   Content-Type: application/javascript
   Cache-Control: public, max-age=604800, s-maxage=31536000
 
+
+# '! Cache-Control'  只能删除前面已经加入的头，所以“精确规则”必须放在“宽泛规则”之后；放反了不会生效
 /*.json
   Content-Type: application/json
   Cache-Control: public, max-age=604800, s-maxage=31536000
 
+# 'no-cache'  不是“不存”，而是“每次用前都要回源校验”；' no-store'  才是明确不存储
 /cacheList.json
+  ! Cache-Control
   Cache-Control: no-cache
 
 /update.json
+  ! Cache-Control
   Cache-Control: no-cache
   
+
+
+# 貌似默认不支持 边缘缓存，cf cache rules补充设置
 /search.xml
   Content-Type: application/xml
   Cache-Control: public, max-age=600, s-maxage=3600
+  
 
 /*.pdf
   Content-Type: application/pdf
@@ -33,44 +42,51 @@
 /img/*
   Cache-Control: public, max-age=604800, s-maxage=31536000
 
+/images/*
+  Cache-Control: public, max-age=604800, s-maxage=31536000
+
+# /posts/ 下所有 '.webp' 图片，不限层级
+/posts/*/*.webp
+  Cache-Control: public, max-age=604800, s-maxage=31536000
 
 
 /
-  Cache-Control: public, max-age=600
+  Cache-Control: public, max-age=600, s-maxage=86400
 
 /essay/
-  Cache-Control: public, max-age=86400
+  Cache-Control: public, max-age=86400, s-maxage=86400
 
-/posts/*
-  Cache-Control: public, max-age=600
+# /posts/ 下所有以 '/' 结尾的目录页面，不限层级
+/posts/*/
+  Cache-Control: public, max-age=600, s-maxage=86400
 
 /page/*
-  Cache-Control: public, max-age=600
+  Cache-Control: public, max-age=600, s-maxage=86400
 
 
 
 /link/
-  Cache-Control: public, max-age=604800
+  Cache-Control: public, max-age=604800, s-maxage=31536000
 
 /about/
-  Cache-Control: public, max-age=604800
+  Cache-Control: public, max-age=604800, s-maxage=31536000
 
 /music/
-  Cache-Control: public, max-age=604800
+  Cache-Control: public, max-age=604800, s-maxage=31536000
 
 /comments/
-  Cache-Control: public, max-age=604800
+  Cache-Control: public, max-age=604800, s-maxage=31536000
 
 /404
-  Cache-Control: public, max-age=604800
+  Cache-Control: public, max-age=604800, s-maxage=31536000
   
 
 /privacy/
   Content-Type: text/html; charset=utf-8
-  Cache-Control: public, max-age=604800
+  Cache-Control: public, max-age=604800, s-maxage=31536000
 
 /copyright/
-  Cache-Control: public, max-age=604800
+  Cache-Control: public, max-age=604800, s-maxage=31536000
 
 /cookies/
-  Cache-Control: public, max-age=604800
+  Cache-Control: public, max-age=604800, s-maxage=31536000
