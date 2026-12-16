@@ -17,6 +17,9 @@
 /posts/*
   Cache-Control: public, max-age=600, s-maxage=3600
 
+/page/*
+  Cache-Control: public, max-age=600, s-maxage=3600
+
 /*.css
   Content-Type: text/css; charset=utf-8
   Cache-Control: public, max-age=86400, s-maxage=31536000
